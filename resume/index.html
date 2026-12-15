@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Resume Builder — No Signup, No Watermark | ResumeKit</title>
+<meta name="description" content="Build a professional, ATS-friendly resume in minutes. Free resume builder with live preview — no signup, no watermark, download as PDF instantly.">
+<link rel="canonical" href="https://codelinkweb.me/resume/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Resume Builder — No Signup, No Watermark">
+<meta property="og:description" content="Fill in the blanks, see your resume live, save it as a PDF. Free forever, works on phone and desktop.">
+<meta property="og:url" content="https://codelinkweb.me/resume/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0f1115">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📄</text></svg>">
+
+<!-- ADSTERRA POPUNDER (same approved domain) -->
+<script data-cfasync="false" src="https://abscloud.org/1/822fb35aa9e81a422c94c071aadd2ed8"></script>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"ResumeKit Free Resume Builder","url":"https://codelinkweb.me/resume/","applicationCategory":"BusinessApplication","operatingSystem":"Any","browserRequirements":"Works in any modern browser","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free, no-signup resume builder with live preview and instant PDF download."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Is this resume builder really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. ResumeKit is completely free with no signup, no watermark, and no usage limits. You can build and download as many resumes as you want."}},
+{"@type":"Question","name":"How do I download my resume as a PDF?","acceptedAnswer":{"@type":"Answer","text":"Click the green Save as PDF button, then choose Save as PDF in your browser's print dialog. On phone, tap Share then Print to PDF. The output is a clean, ATS-friendly PDF."}},
+{"@type":"Question","name":"Will ATS systems be able to read my resume?","acceptedAnswer":{"@type":"Answer","text":"Yes. The template uses a single-column layout with standard fonts and real text (not images), which is exactly what applicant tracking systems parse best."}},
+{"@type":"Question","name":"Is my data stored on a server?","acceptedAnswer":{"@type":"Answer","text":"No. Everything stays in your own browser using local storage. Nothing is uploaded anywhere, and your resume is private by default."}}]}
+</script>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:#0f1115;color:#e8eaef;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.55;-webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+a{color:#ffd166}
+.topbar{border-bottom:1px solid #262a33;background:#12151b}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:14px}
+.brand{font-weight:800;font-size:17px;letter-spacing:-.01em}
+.brand span{color:#ffd166}
+.topbar .tag{font-size:12.5px;color:#7d8494}
+
+h1{font-size:clamp(26px,6vw,40px);line-height:1.12;letter-spacing:-.02em;margin:34px 0 10px}
+h1 em{font-style:normal;color:#ffd166}
+.sub{color:#9aa1b0;font-size:17px;max-width:640px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px;list-style:none}
+.chips li{background:#1a1e26;border:1px solid #2a2f3a;border-radius:999px;padding:6px 13px;font-size:13px;font-weight:600;color:#b9c0cd}
+.chips b{color:#5ad19b}
+
+/* ---------- TOOL ---------- */
+.tool{display:grid;gap:18px;margin-top:26px}
+@media(min-width:900px){.tool{grid-template-columns:1fr 1fr;align-items:start}}
+.panel{background:#161a21;border:1px solid #262a33;border-radius:16px;padding:18px}
+.panel h2{font-size:15px;text-transform:uppercase;letter-spacing:.07em;color:#7d8494;margin-bottom:14px}
+label{display:block;font-size:12.5px;font-weight:700;color:#9aa1b0;margin:12px 0 5px}
+input,textarea{
+  width:100%;background:#0f1115;border:1px solid #2a2f3a;border-radius:9px;
+  color:#e8eaef;font-size:15px;padding:10px 12px;font-family:inherit;
+}
+input:focus,textarea:focus{outline:none;border-color:#ffd166}
+textarea{resize:vertical;min-height:74px}
+.row{display:grid;gap:10px}
+@media(min-width:520px){.row.c2{grid-template-columns:1fr 1fr}}
+.block{border-top:1px solid #262a33;margin-top:16px;padding-top:6px}
+.addbtn{
+  margin-top:10px;background:none;border:1px dashed #3a4150;color:#9aa1b0;
+  border-radius:9px;padding:8px 14px;font-size:13.5px;font-weight:700;cursor:pointer;width:100%;
+}
+.addbtn:hover{border-color:#ffd166;color:#ffd166}
+.del{float:right;background:none;border:none;color:#e63946;font-size:12px;cursor:pointer;font-weight:700}
+
+.actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.btn-pdf{
+  flex:1;min-width:200px;background:#2a9d8f;color:#fff;border:none;border-radius:11px;
+  font-size:16.5px;font-weight:800;padding:15px 18px;cursor:pointer;
+  box-shadow:0 8px 22px rgba(42,157,143,.3);
+}
+.btn-pdf:hover{background:#238a7d}
+.btn-ghost{background:none;border:1px solid #2a2f3a;color:#9aa1b0;border-radius:11px;padding:15px 18px;font-size:14px;font-weight:700;cursor:pointer}
+.btn-ghost:hover{border-color:#3a4150;color:#e8eaef}
+.hint{font-size:12.5px;color:#7d8494;margin-top:9px}
+
+/* ---------- RESUME PAPER ---------- */
+.paperwrap{position:sticky;top:16px}
+.paper{
+  background:#fff;color:#1b1f27;border-radius:8px;
+  padding:34px 36px;min-height:520px;
+  box-shadow:0 24px 60px rgba(0,0,0,.5);
+  font-size:13.5px;line-height:1.5;
+}
+.paper h3{font-size:26px;letter-spacing:-.01em;color:#101318;margin-bottom:2px}
+.paper .role{font-size:14.5px;font-weight:700;color:#2a6f66;text-transform:uppercase;letter-spacing:.06em}
+.paper .contact{font-size:12.5px;color:#4b5261;margin-top:7px}
+.paper .contact span:not(:last-child)::after{content:"  ·  "}
+.paper section{margin-top:16px}
+.paper h4{
+  font-size:11.5px;text-transform:uppercase;letter-spacing:.12em;color:#2a6f66;
+  border-bottom:1.5px solid #dfe3ea;padding-bottom:4px;margin-bottom:8px;
+}
+.paper .job{margin-bottom:11px}
+.paper .jt{font-weight:800;font-size:14px}
+.paper .jd{font-weight:700;color:#5a6172;font-size:12.5px}
+.paper ul{padding-left:17px;margin-top:3px}
+.paper li{margin-bottom:2px}
+.paper .skills{color:#333a47}
+.paper .empty{color:#a8aebc;font-style:italic}
+.ph{color:#9aa1b0;font-size:12.5px;background:#12151b;border:1px dashed #2a2f3a;border-radius:9px;padding:9px 12px;margin-bottom:12px}
+
+/* ---------- CONTENT (SEO) ---------- */
+.content{margin-top:56px;border-top:1px solid #262a33;padding-top:8px}
+.content h2{font-size:22px;margin:28px 0 10px;letter-spacing:-.01em}
+.content h2 em{font-style:normal;color:#ffd166}
+.content p{color:#9aa1b0;font-size:15.5px;margin-bottom:12px;max-width:760px}
+.content p strong{color:#e8eaef}
+.content ol,.content ul{color:#9aa1b0;font-size:15.5px;padding-left:22px;max-width:760px}
+.content li{margin-bottom:8px}
+.content li strong{color:#e8eaef}
+details{background:#161a21;border:1px solid #262a33;border-radius:12px;margin-bottom:9px;max-width:760px}
+summary{cursor:pointer;padding:14px 42px 14px 16px;font-weight:700;font-size:15px;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);color:#ffd166;font-size:20px}
+details[open] summary::after{content:"–"}
+details .dbody{padding:0 16px 15px;color:#9aa1b0;font-size:14.5px}
+
+/* ---------- CTA ---------- */
+.cta{
+  margin:40px 0 0;background:linear-gradient(135deg,rgba(42,157,143,.16),rgba(255,209,102,.1));
+  border:1px solid rgba(42,157,143,.4);border-radius:16px;padding:24px 20px;text-align:center;
+}
+.cta h2{margin:0 0 6px;font-size:21px}
+.cta p{margin:0 auto 15px;color:#9aa1b0;max-width:520px}
+.cta a{
+  display:inline-block;background:#e63946;color:#fff;text-decoration:none;
+  font-weight:800;font-size:16.5px;padding:14px 28px;border-radius:999px;
+  box-shadow:0 8px 24px rgba(230,57,70,.35);
+}
+.cta a:hover{background:#c92f3b}
+.cta small{display:block;margin-top:10px;font-size:11.5px;color:#7d8494}
+
+footer{margin-top:50px;background:#0b0d11;border-top:1px solid #262a33;padding:20px 16px 30px;font-size:13px;color:#7d8494}
+.fin{max-width:1080px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+footer a{color:#b9c0cd}
+
+/* ---------- PRINT: only the resume ---------- */
+@media print{
+  body{background:#fff}
+  .topbar,.tool .panel,.ph,.cta,.content,footer,.hint,.actions,.no-print{display:none!important}
+  .tool{display:block;margin:0}
+  .paperwrap{position:static}
+  .paper{box-shadow:none;border-radius:0;padding:0;min-height:0;font-size:12.5px}
+  @page{margin:13mm}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar no-print">
+  <div class="wrap">
+    <div class="brand">📄 Resume<span>Kit</span></div>
+    <div class="tag">Free forever · No signup · No watermark</div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <h1>Build a resume that <em>gets interviews</em> — in 5 minutes</h1>
+  <p class="sub">Fill in the blanks. Watch it appear live. Save it as a PDF.
+     Everything stays in your browser — <strong style="color:#e8eaef">nothing is uploaded, nothing is stored on a server.</strong></p>
+  <ul class="chips">
+    <li><b>✓</b> No signup</li>
+    <li><b>✓</b> No watermark</li>
+    <li><b>✓</b> ATS-friendly layout</li>
+    <li><b>✓</b> Works on phone &amp; desktop</li>
+    <li><b>✓</b> Unlimited resumes</li>
+  </ul>
+
+  <!-- ============ TOOL ============ -->
+  <div class="tool">
+
+    <div class="panel no-print">
+      <h2>Your details</h2>
+
+      <label>Full name</label>
+      <input id="f_name" data-f="name" placeholder="Jane Doe">
+
+      <label>Job title</label>
+      <input id="f_title" data-f="title" placeholder="Marketing Manager">
+
+      <div class="row c2">
+        <div><label>Email</label><input id="f_email" data-f="email" placeholder="jane@email.com"></div>
+        <div><label>Phone</label><input id="f_phone" data-f="phone" placeholder="+1 555 010 2030"></div>
+      </div>
+      <div class="row c2">
+        <div><label>City, Country</label><input id="f_loc" data-f="loc" placeholder="Austin, TX"></div>
+        <div><label>LinkedIn / Website (optional)</label><input id="f_link" data-f="link" placeholder="linkedin.com/in/janedoe"></div>
+      </div>
+
+      <label>Professional summary (2-3 sentences)</label>
+      <textarea id="f_sum" data-f="sum" placeholder="Results-driven marketer with 6 years of experience..."></textarea>
+
+      <div class="block">
+        <label style="margin-top:6px">Experience</label>
+        <div id="exp_list"></div>
+        <button class="addbtn" id="add_exp" type="button">+ Add another position</button>
+      </div>
+
+      <div class="block">
+        <label style="margin-top:6px">Education</label>
+        <div id="edu_list"></div>
+        <button class="addbtn" id="add_edu" type="button">+ Add another degree</button>
+      </div>
+
+      <div class="block">
+        <label style="margin-top:6px">Skills (comma separated)</label>
+        <input id="f_skills" data-f="skills" placeholder="SEO, Google Analytics, Content Strategy, PPC">
+      </div>
+
+      <div class="actions">
+        <button class="btn-pdf" id="save" type="button">💾 Save as PDF</button>
+        <button class="btn-ghost" id="sample" type="button">Load example</button>
+        <button class="btn-ghost" id="clear" type="button">Clear</button>
+      </div>
+      <p class="hint">On desktop: the print window opens → choose <b>Save as PDF</b>.
+         On phone: tap <b>Share → Print → Save to Files</b>.</p>
+    </div>
+
+    <div class="paperwrap">
+      <div class="ph no-print">👆 Live preview — this is exactly what your PDF will look like</div>
+      <div class="paper" id="paper">
+        <h3 id="p_name">Your Name</h3>
+        <div class="role" id="p_title">Your Job Title</div>
+        <div class="contact" id="p_contact"><span>email@example.com</span><span>City</span></div>
+        <section id="p_sum_sec" style="display:none"><h4>Summary</h4><div id="p_sum"></div></section>
+        <section id="p_exp_sec" style="display:none"><h4>Experience</h4><div id="p_exp"></div></section>
+        <section id="p_edu_sec" style="display:none"><h4>Education</h4><div id="p_edu"></div></section>
+        <section id="p_sk_sec" style="display:none"><h4>Skills</h4><div class="skills" id="p_sk"></div></section>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ============ CTA (Adsterra Smartlink) ============ -->
+  <div class="cta no-print">
+    <h2>Resume ready? Now get it in front of real employers</h2>
+    <p>See who's hiring for your title this week — new roles posted daily.</p>
+    <a href="https://araplhn.org/4/ae44b7f224b9b58ce2210ea04413c636" rel="sponsored nofollow noopener" target="_blank">SEE OPEN ROLES FOR YOUR TITLE →</a>
+    <small>Sponsored link · opens in a new tab</small>
+  </div>
+
+  <!-- ============ CONTENT (SEO) ============ -->
+  <div class="content no-print">
+
+    <h2>How to build your resume here (3 steps)</h2>
+    <ol>
+      <li><strong>Type your details</strong> on the left — name, title, contact, summary. The preview on the right updates instantly as you type.</li>
+      <li><strong>Add your experience and education.</strong> For each position, write 2-4 bullet points starting with a strong verb ("Led", "Grew", "Reduced") and add numbers where you can — resumes with quantified results get more callbacks.</li>
+      <li><strong>Hit Save as PDF</strong> and choose "Save as PDF" in the print dialog. You get a clean, single-column, ATS-friendly file with no watermark and no account needed.</li>
+    </ol>
+
+    <h2>Why this layout gets more interviews</h2>
+    <p>
+      Most companies now run your resume through an <strong>ATS (applicant tracking system)</strong>
+      before a human ever sees it. Those systems parse text in reading order and choke on
+      multi-column layouts, images, tables, and custom fonts. This builder uses exactly what
+      ATS software parses best: <strong>one column, standard headings (Summary, Experience,
+      Education, Skills), and real selectable text</strong> — so nothing you write gets lost
+      before the interview stage.
+    </p>
+    <ul>
+      <li><strong>Keep it to one page</strong> if you have under 10 years of experience.</li>
+      <li><strong>Quantify everything you can</strong> — "Grew signups 32% in 6 months" beats "responsible for signups".</li>
+      <li><strong>Mirror the job posting's wording</strong> — if the ad says "project management", don't write "project coordination".</li>
+      <li><strong>Export as PDF, never DOCX</strong>, unless the application explicitly asks for Word.</li>
+    </ul>
+
+    <h2>FAQ</h2>
+    <details open>
+      <summary>Is this resume builder really free?</summary>
+      <div class="dbody">Yes — completely free, no signup, no watermark, no usage limit. Build and download as many resumes as you want.</div>
+    </details>
+    <details>
+      <summary>How do I download my resume as a PDF?</summary>
+      <div class="dbody">Click the green <strong>Save as PDF</strong> button, then choose "Save as PDF" as the destination in the print dialog. On iPhone/Android, tap Share → Print → Save to Files.</div>
+    </details>
+    <details>
+      <summary>Will ATS systems be able to read my resume?</summary>
+      <div class="dbody">Yes. The template is single-column with standard section headings and real text — the exact structure applicant tracking systems parse most reliably.</div>
+    </details>
+    <details>
+      <summary>Is my data stored on a server?</summary>
+      <div class="dbody">No. Everything lives in your browser's local storage and never leaves your device. Close the tab and your draft is still there when you come back.</div>
+    </details>
+  </div>
+
+</div>
+
+<footer class="no-print">
+  <div class="fin">
+    <div><strong style="color:#e8eaef">ResumeKit</strong> — free resume builder</div>
+    <div><a href="../privacy.html">Privacy</a></div>
+    <div style="width:100%;font-size:12px;color:#5a6172">© 2026 ResumeKit. Contains third-party advertising (Adsterra) and sponsored links. Not affiliated with any employer or ATS vendor.</div>
+  </div>
+</footer>
+
+<script>
+/* ===== state ===== */
+var S={name:'',title:'',email:'',phone:'',loc:'',link:'',sum:'',skills:'',exp:[],edu:[]};
+
+function load(){
+  try{var raw=localStorage.getItem('resumekit');if(raw){var p=JSON.parse(raw);for(var k in S){if(p[k]!==undefined)S[k]=p[k];}}}catch(e){}
+  if(!S.exp.length)S.exp=[{role:'',co:'',dates:'',bullets:''}];
+  if(!S.edu.length)S.edu=[{deg:'',school:'',dates:''}];
+}
+function save(){try{localStorage.setItem('resumekit',JSON.stringify(S));}catch(e){}}
+
+/* ===== repeatable blocks ===== */
+function renderExp(){
+  var h='';
+  S.exp.forEach(function(x,i){
+    h+='<div class="block" style="border-top:none;margin-top:8px;padding-top:0">'+
+      (S.exp.length>1?'<button class="del" data-de="'+i+'" type="button">remove</button>':'')+
+      '<label>Job title</label><input data-e="'+i+'" data-k="role" value="'+esc(x.role)+'" placeholder="Marketing Manager">'+
+      '<label>Company</label><input data-e="'+i+'" data-k="co" value="'+esc(x.co)+'" placeholder="Acme Inc.">'+
+      '<label>Dates</label><input data-e="'+i+'" data-k="dates" value="'+esc(x.dates)+'" placeholder="2022 – Present">'+
+      '<label>Bullets — one per line (start each with a verb + number)</label>'+
+      '<textarea data-e="'+i+'" data-k="bullets" placeholder="Grew organic traffic 42% in 8 months&#10;Managed a $120k paid budget across 3 channels">'+esc(x.bullets)+'</textarea></div>';
+  });
+  document.getElementById('exp_list').innerHTML=h;
+}
+function renderEdu(){
+  var h='';
+  S.edu.forEach(function(x,i){
+    h+='<div class="block" style="border-top:none;margin-top:8px;padding-top:0">'+
+      (S.edu.length>1?'<button class="del" data-du="'+i+'" type="button">remove</button>':'')+
+      '<label>Degree / Certificate</label><input data-d="'+i+'" data-k="deg" value="'+esc(x.deg)+'" placeholder="B.A. Communications">'+
+      '<label>School</label><input data-d="'+i+'" data-k="school" value="'+esc(x.school)+'" placeholder="State University">'+
+      '<label>Dates</label><input data-d="'+i+'" data-k="dates" value="'+esc(x.dates)+'" placeholder="2014 – 2018"></div>';
+  });
+  document.getElementById('edu_list').innerHTML=h;
+}
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
+
+/* ===== live preview ===== */
+function renderPreview(){
+  document.getElementById('p_name').textContent=S.name||'Your Name';
+  document.getElementById('p_title').textContent=S.title||'Your Job Title';
+  var c=[];if(S.email)c.push(S.email);if(S.phone)c.push(S.phone);if(S.loc)c.push(S.loc);if(S.link)c.push(S.link);
+  var ct=document.getElementById('p_contact');
+  if(c.length){ct.innerHTML=c.map(function(x){return '<span>'+esc(x)+'</span>';}).join('');ct.style.display='';}
+  else{ct.style.display='none';}
+
+  toggle('p_sum_sec','p_sum',S.sum,S.sum);
+  toggle('p_sk_sec','p_sk',S.skills,S.skills);
+
+  var expHtml=S.exp.filter(function(x){return x.role||x.co||x.bullets;}).map(function(x){
+    var b=x.bullets.split('\n').filter(function(l){return l.trim();});
+    return '<div class="job"><div class="jt">'+esc(x.role||'Job Title')+(x.co?' — '+esc(x.co):'')+'</div>'+
+      (x.dates?'<div class="jd">'+esc(x.dates)+'</div>':'')+
+      (b.length?'<ul>'+b.map(function(l){return '<li>'+esc(l)+'</li>';}).join('')+'</ul>':'')+'</div>';
+  }).join('');
+  toggle('p_exp_sec','p_exp',expHtml,expHtml);
+
+  var eduHtml=S.edu.filter(function(x){return x.deg||x.school;}).map(function(x){
+    return '<div class="job"><div class="jt">'+esc(x.deg||'Degree')+(x.school?' — '+esc(x.school):'')+'</div>'+
+      (x.dates?'<div class="jd">'+esc(x.dates)+'</div>':'')+'</div>';
+  }).join('');
+  toggle('p_edu_sec','p_edu',eduHtml,eduHtml);
+}
+function toggle(secId,valId,html,txt){
+  var sec=document.getElementById(secId);
+  if(txt&&String(txt).trim()){sec.style.display='';document.getElementById(valId).innerHTML=html;}
+  else{sec.style.display='none';}
+}
+
+/* ===== wiring ===== */
+load();renderExp();renderEdu();renderPreview();
+
+document.addEventListener('input',function(e){
+  var t=e.target;
+  if(t.dataset.f){S[t.dataset.f]=t.value;}
+  else if(t.dataset.e!==undefined&&t.dataset.k){S.exp[+t.dataset.e][t.dataset.k]=t.value;}
+  else if(t.dataset.d!==undefined&&t.dataset.k){S.edu[+t.dataset.d][t.dataset.k]=t.value;}
+  else return;
+  save();renderPreview();
+});
+document.addEventListener('click',function(e){
+  var t=e.target;
+  if(t.id==='add_exp'){S.exp.push({role:'',co:'',dates:'',bullets:''});renderExp();save();}
+  else if(t.id==='add_edu'){S.edu.push({deg:'',school:'',dates:''});renderEdu();save();}
+  else if(t.dataset.de!==undefined){S.exp.splice(+t.dataset.de,1);if(!S.exp.length)S.exp.push({role:'',co:'',dates:'',bullets:''});renderExp();save();renderPreview();}
+  else if(t.dataset.du!==undefined){S.edu.splice(+t.dataset.du,1);if(!S.edu.length)S.edu.push({deg:'',school:'',dates:''});renderEdu();save();renderPreview();}
+  else if(t.id==='save'){window.print();}
+  else if(t.id==='sample'){
+    S={name:'Jane Doe',title:'Marketing Manager',email:'jane.doe@email.com',phone:'+1 555 010 2030',
+      loc:'Austin, TX',link:'linkedin.com/in/janedoe',
+      sum:'Results-driven marketing manager with 6 years of experience growing organic and paid channels for B2C brands. Led a team of 4 and managed a $500k annual budget.',
+      skills:'SEO, Google Analytics, Content Strategy, PPC, Email Marketing, HubSpot',
+      exp:[{role:'Marketing Manager',co:'Brightwave Media',dates:'2022 – Present',
+        bullets:'Grew organic traffic 42% in 8 months through a content refresh program\nManaged a $500k annual paid budget across Google, Meta and TikTok\nBuilt lifecycle email flows that lifted repeat purchase rate 18%'},
+        {role:'Marketing Specialist',co:'Northline Co.',dates:'2019 – 2022',
+        bullets:'Ran 60+ A/B tests on landing pages, improving conversion rate 27%\nCreated weekly performance reports for C-level stakeholders'}],
+      edu:[{deg:'B.A. Communications',school:'State University',dates:'2014 – 2018'}]};
+    document.querySelectorAll('[data-f]').forEach(function(i){i.value=S[i.dataset.f]||'';});
+    renderExp();renderEdu();renderPreview();save();
+  }
+  else if(t.id==='clear'){
+    if(!confirm('Clear everything?'))return;
+    S={name:'',title:'',email:'',phone:'',loc:'',link:'',sum:'',skills:'',
+       exp:[{role:'',co:'',dates:'',bullets:''}],edu:[{deg:'',school:'',dates:''}]};
+    document.querySelectorAll('[data-f]').forEach(function(i){i.value='';});
+    renderExp();renderEdu();renderPreview();save();
+  }
+});
+</script>
+</body>
+</html>
