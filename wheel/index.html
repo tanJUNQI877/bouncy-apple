@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decision Wheel — Spin to Decide What to Eat, Watch or Do</title>
+<meta name="description" content="Free decision wheel: type your options, spin, and let fate decide what to eat, watch or do. Share the same wheel with your friends. No signup.">
+<link rel="canonical" href="https://codelinkweb.me/wheel/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Decision Wheel — Spin to Decide">
+<meta property="og:description" content="Type the options, hit SPIN, fate decides. Free decision wheel you can share with friends.">
+<meta property="og:url" content="https://codelinkweb.me/wheel/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#008080">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎡</text></svg>">
+
+<!-- ADSTERRA POPUNDER -->
+<script data-cfasync="false" src="https://abscloud.org/1/822fb35aa9e81a422c94c071aadd2ed8"></script>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Decision Wheel","url":"https://codelinkweb.me/wheel/","applicationCategory":"GameApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free spinner wheel for decisions. Enter options, spin, share the wheel by link."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How does the decision wheel work?","acceptedAnswer":{"@type":"Answer","text":"Type one option per line — what to eat, which movie to watch, who goes first — then hit SPIN. The wheel animates and stops on a randomly picked option."}},
+{"@type":"Question","name":"Can I share the same wheel with friends?","acceptedAnswer":{"@type":"Answer","text":"Yes. After adding options, click Share Link — your options are encoded into the URL, so anyone who opens it sees the exact same wheel and can spin it themselves."}},
+{"@type":"Question","name":"Is it free?","acceptedAnswer":{"@type":"Answer","text":"Completely free with no signup, no limits and no watermarks."}},
+{"@type":"Question","name":"How many options can I add?","acceptedAnswer":{"@type":"Answer","text":"Between 2 and 30 options. Short labels (under 20 characters) look best on the wheel."}}]}
+</script>
+
+<style>
+/* ============================================================
+   Decision Wheel — WINDOWS 95 DESKTOP
+   teal desktop · gray beveled windows · navy title bars
+   ============================================================ */
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:#008080;
+  font-family:"MS Sans Serif",Tahoma,Geneva,sans-serif;
+  font-size:14px;color:#000;
+  min-height:100vh;
+  padding:26px 12px 90px;
+  background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1.4px);
+  background-size:6px 6px;
+}
+a{color:#000080}
+
+/* --- desktop icons --- */
+.icons{
+  max-width:940px;margin:0 auto 16px;display:flex;gap:26px;flex-wrap:wrap;
+}
+.icon{text-align:center;width:74px;cursor:default;user-select:none}
+.icon .glyph{font-size:30px;line-height:1.2;filter:drop-shadow(2px 2px 0 rgba(0,0,0,.3))}
+.icon .lbl{
+  color:#fff;font-size:11.5px;margin-top:4px;
+  text-shadow:1px 1px 0 #000;line-height:1.25;
+}
+.icon.sel .lbl{background:#000080;outline:1px dotted #fff}
+
+/* --- window chrome --- */
+.win{
+  max-width:940px;margin:0 auto;
+  background:#c0c0c0;
+  border-top:2px solid #fff;border-left:2px solid #fff;
+  border-right:2px solid #404040;border-bottom:2px solid #404040;
+  box-shadow:1px 1px 0 #000;
+}
+.title{
+  background:linear-gradient(90deg,#000080,#1084d0);
+  color:#fff;font-weight:700;font-size:14px;
+  padding:4px 5px;display:flex;align-items:center;gap:7px;
+  margin:3px 3px 0;
+}
+.title .tico{font-size:14px}
+.title .tname{flex:1;letter-spacing:.02em}
+.tbtns{display:flex;gap:3px}
+.tbtn{
+  width:20px;height:19px;background:#c0c0c0;color:#000;
+  border-top:2px solid #fff;border-left:2px solid #fff;
+  border-right:2px solid #404040;border-bottom:2px solid #404040;
+  font-size:11px;font-weight:900;line-height:1;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+}
+.tbtn:active{border-top:2px solid #404040;border-left:2px solid #404040;border-right:2px solid #fff;border-bottom:2px solid #fff}
+.menu{
+  display:flex;gap:18px;padding:5px 10px;font-size:13.5px;
+  border-bottom:1px solid #808080;
+}
+.menu span{text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.body{padding:16px 16px 20px}
+
+/* --- form controls --- */
+.row{display:grid;gap:18px}
+@media(min-width:820px){.row{grid-template-columns:1fr 1fr}}
+.inset{
+  background:#fff;
+  border-top:2px solid #808080;border-left:2px solid #808080;
+  border-right:2px solid #fff;border-bottom:2px solid #fff;
+}
+textarea{
+  width:100%;border:0;background:#fff;padding:9px 10px;
+  font-family:"Courier New",monospace;font-size:15px;
+  min-height:190px;resize:vertical;
+}
+textarea:focus{outline:1px dotted #000}
+.lbl95{font-size:13.5px;font-weight:700;margin:2px 0 6px}
+.lbl95 small{font-weight:400;color:#404040}
+.hint{font-size:12.5px;color:#404040;margin-top:7px}
+
+/* --- buttons --- */
+.btn95{
+  background:#c0c0c0;
+  border-top:2px solid #fff;border-left:2px solid #fff;
+  border-right:2px solid #404040;border-bottom:2px solid #404040;
+  box-shadow:1px 1px 0 #000;
+  font-family:inherit;font-size:14px;font-weight:700;
+  padding:9px 18px;cursor:pointer;min-width:120px;
+}
+.btn95:active{
+  border-top:2px solid #404040;border-left:2px solid #404040;
+  border-right:2px solid #fff;border-bottom:2px solid #fff;
+  box-shadow:none;transform:translate(1px,1px);
+}
+.btn95:focus-visible{outline:1px dotted #000;outline-offset:-5px}
+.btn95.big{
+  font-size:19px;padding:16px 26px;width:100%;
+  background:#c0c0c0;letter-spacing:.14em;
+}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+.btns .btn95{flex:1;min-width:130px}
+
+/* --- wheel --- */
+.wheelbox{display:flex;flex-direction:column;align-items:center;gap:12px}
+.wheelwrap{position:relative;width:min(380px,80vw);aspect-ratio:1}
+canvas{display:block;width:100%;height:100%;cursor:pointer}
+.pointer{
+  position:absolute;right:-14px;top:50%;transform:translateY(-50%);
+  width:0;height:0;border-top:22px solid transparent;border-bottom:22px solid transparent;
+  border-right:44px solid #ff0000;
+  filter:drop-shadow(-2px 0 0 #000);
+}
+.spinlbl{font-size:13px;color:#404040;text-align:center}
+
+/* --- taskbar --- */
+.taskbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:50;
+  background:#c0c0c0;
+  border-top:2px solid #fff;
+  padding:4px 6px;display:flex;gap:8px;align-items:center;
+}
+.taskbar .start{
+  background:#c0c0c0;font-weight:900;font-size:13.5px;
+  border-top:2px solid #fff;border-left:2px solid #fff;
+  border-right:2px solid #404040;border-bottom:2px solid #404040;
+  padding:5px 12px;display:flex;gap:6px;align-items:center;
+}
+.taskbtn{
+  background:#c0c0c0;font-size:13px;padding:5px 14px;
+  border-top:2px solid #fff;border-left:2px solid #fff;
+  border-right:2px solid #404040;border-bottom:2px solid #404040;
+  font-weight:700;
+}
+.taskclock{
+  margin-left:auto;background:#c0c0c0;font-size:13px;padding:5px 12px;
+  border-top:2px solid #808080;border-left:2px solid #808080;
+  border-right:2px solid #fff;border-bottom:2px solid #fff;
+}
+
+/* --- result dialog (modal) --- */
+.overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:100;
+  display:flex;align-items:center;justify-content:center;padding:18px;
+}
+.overlay.hidden{display:none}
+.dlg{
+  background:#c0c0c0;max-width:440px;width:100%;
+  border-top:2px solid #fff;border-left:2px solid #fff;
+  border-right:2px solid #404040;border-bottom:2px solid #404040;
+  box-shadow:2px 2px 0 #000;
+}
+.dlg .body{padding:22px 20px;text-align:center}
+.dlg .winico{font-size:34px}
+.dlg .answer{
+  font-size:clamp(22px,6vw,30px);font-weight:900;margin:12px 0 4px;
+  color:#000080;line-height:1.15;word-break:break-word;
+}
+.dlg .q{font-size:13.5px;color:#404040}
+.dlg .btns{justify-content:center;margin-top:20px}
+.dlg .btn95{min-width:96px}
+
+/* --- content window --- */
+.content{margin-top:26px}
+.content .body p{font-size:14.5px;margin-bottom:12px;max-width:760px;line-height:1.6}
+.content .body strong{background:#ffff99;padding:0 3px}
+.content h3{
+  font-size:15.5px;margin:22px 0 8px;
+  background:#000080;color:#fff;display:inline-block;padding:3px 10px;
+}
+.content ul{padding-left:22px;font-size:14.5px;line-height:1.6}
+.content li{margin-bottom:7px}
+details{
+  background:#c0c0c0;margin-bottom:10px;
+  border-top:2px solid #fff;border-left:2px solid #fff;
+  border-right:2px solid #404040;border-bottom:2px solid #404040;
+}
+summary{cursor:pointer;padding:11px 14px;font-weight:700;font-size:14px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸ ";color:#000080}
+details[open] summary::before{content:"▾ "}
+details .dbody{padding:0 16px 14px;font-size:14px;line-height:1.6}
+
+/* --- CTA --- */
+.cta{
+  margin-top:26px;background:#c0c0c0;
+  border-top:2px solid #fff;border-left:2px solid #fff;
+  border-right:2px solid #404040;border-bottom:2px solid #404040;
+  box-shadow:1px 1px 0 #000;
+}
+.cta .title{background:linear-gradient(90deg,#800000,#c04040)}
+.cta .body{text-align:center;padding:26px 18px}
+.cta h3{font-size:clamp(20px,5vw,30px);font-weight:900;margin:0 0 8px;color:#000}
+.cta p{font-size:14.5px;color:#404040;margin:0 auto 18px;max-width:440px}
+.cta a{
+  display:inline-block;background:#000080;color:#fff;text-decoration:none;
+  font-weight:700;font-size:15px;padding:13px 26px;
+  border-top:2px solid #8080ff;border-left:2px solid #8080ff;
+  border-right:2px solid #000040;border-bottom:2px solid #000040;
+}
+.cta a:active{border-color:#000040 #8080ff #8080ff #000040}
+.cta small{display:block;margin-top:14px;font-size:11.5px;color:#404040}
+</style>
+</head>
+<body>
+
+<div class="icons">
+  <div class="icon"><div class="glyph">🎡</div><div class="lbl">Decision<br>Wheel</div></div>
+  <div class="icon"><div class="glyph">🎅</div><div class="lbl">Secret<br>Santa</div></div>
+  <div class="icon"><div class="glyph">⚡</div><div class="lbl">2027 Vibe<br>Quiz</div></div>
+  <div class="icon"><div class="glyph">🎯</div><div class="lbl">Resolutions</div></div>
+</div>
+
+<!-- ===== MAIN WINDOW ===== -->
+<div class="win">
+  <div class="title">
+    <span class="tico">🎡</span><span class="tname">Decision Wheel — Untitled wheel</span>
+    <span class="tbtns"><span class="tbtn">_</span><span class="tbtn">□</span><span class="tbtn">✕</span></span>
+  </div>
+  <div class="menu"><span>File</span><span>Edit</span><span>Spin</span><span>Help</span></div>
+  <div class="body">
+
+    <div class="row">
+      <div>
+        <div class="lbl95">Your options <small>(one per line, 2–30)</small></div>
+        <div class="inset"><textarea id="opts" placeholder="Pizza&#10;Sushi&#10;Burgers&#10;Tacos&#10;Salad (if we must)"></textarea></div>
+        <div class="hint">Examples: what to eat · which movie · whose turn · dare or truth.</div>
+        <div class="btns">
+          <button class="btn95" id="add" type="button">↻ Apply options</button>
+          <button class="btn95" id="share" type="button">🔗 Share link</button>
+        </div>
+        <div class="hint" id="sharemsg" style="color:#000080;font-weight:700;min-height:18px"></div>
+      </div>
+
+      <div class="wheelbox">
+        <div class="wheelwrap">
+          <canvas id="wheel" width="760" height="760"></canvas>
+          <div class="pointer"></div>
+        </div>
+        <button class="btn95 big" id="spin" type="button">🎲 SPIN!</button>
+        <div class="spinlbl" id="status">Click SPIN — or click the wheel itself.</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== CTA WINDOW ===== -->
+<div class="cta">
+  <div class="title"><span class="tico">💼</span><span class="tname">opportunity.exe</span>
+    <span class="tbtns"><span class="tbtn">_</span><span class="tbtn">□</span><span class="tbtn">✕</span></span></div>
+  <div class="body">
+    <h3>Decided? Now decide your career.</h3>
+    <p>The wheel picks lunch. These listings pick your next salary. New roles added daily.</p>
+    <a href="https://araplhn.org/4/ae44b7f224b9b58ce2210ea04413c636" rel="sponsored nofollow noopener" target="_blank">Browse open roles →</a>
+    <small>Sponsored link · opens in a new tab</small>
+  </div>
+</div>
+
+<!-- ===== CONTENT WINDOW ===== -->
+<div class="win content">
+  <div class="title"><span class="tico">📖</span><span class="tname">readme.txt — how this works</span>
+    <span class="tbtns"><span class="tbtn">_</span><span class="tbtn">□</span><span class="tbtn">✕</span></span></div>
+  <div class="body">
+
+    <h3>HOW TO USE</h3>
+    <p><strong>1.</strong> Type your options, one per line — restaurants, movies, dares, names.
+       <strong>2.</strong> Click <strong>SPIN</strong> (or click the wheel). The wheel animates and
+       stops on a random pick. <strong>3.</strong> Can't agree? Hit <strong>Share link</strong> —
+       your exact options are packed into the URL, so everyone in the chat spins the same wheel.</p>
+
+    <h3>WHY GROUPS LOVE IT</h3>
+    <p>The real problem with decisions isn't the choice — it's the <strong>argument</strong>.
+       A wheel ends the debate in four seconds and nobody can claim it was rigged: the spin is
+       live, visible and random every time. It works for <strong>"what to eat"</strong>,
+       <strong>"whose turn it is"</strong>, <strong>"truth or dare"</strong>, team icebreakers
+       and party games — no app to install, no account, no "one person always picks".</p>
+
+    <h3>TIPS</h3>
+    <ul>
+      <li><strong>Keep labels short</strong> — under 20 characters reads best on the wheel.</li>
+      <li><strong>Equal weight?</strong> Duplicate a line to give that option two slots.</li>
+      <li><strong>Settle group chats</strong> — share the link instead of arguing in messages.</li>
+    </ul>
+
+    <h3>FAQ</h3>
+    <details open>
+      <summary>Is it free?</summary>
+      <div class="dbody">Yes — no signup, no limits, no watermarks. Open, type, spin.</div>
+    </details>
+    <details>
+      <summary>How many options can I add?</summary>
+      <div class="dbody">2 to 30. Short labels look best; anything over ~20 characters gets trimmed on the wheel itself.</div>
+    </details>
+    <details>
+      <summary>Can friends spin the same wheel?</summary>
+      <div class="dbody">Yes — click Share link. Your options are encoded right inside the URL, so whoever opens it gets the identical wheel and can spin it themselves.</div>
+    </details>
+    <details>
+      <summary>Is the spin really random?</summary>
+      <div class="dbody">Yes — the winner is picked with your browser's random generator at the moment you hit spin, and the animation just reveals it.</div>
+    </details>
+
+  </div>
+</div>
+
+<!-- ===== RESULT DIALOG ===== -->
+<div class="overlay hidden" id="overlay">
+  <div class="dlg">
+    <div class="title" style="margin:3px 3px 0"><span class="tico">🎉</span><span class="tname">Result</span>
+      <span class="tbtns"><span class="tbtn" id="x">✕</span></span></div>
+    <div class="body">
+      <div class="winico">🎲</div>
+      <div class="q">The wheel has spoken:</div>
+      <div class="answer" id="answer"></div>
+      <div class="q">No re-rolls. The computer has decided.</div>
+      <div class="btns">
+        <button class="btn95" id="ok" type="button">OK</button>
+        <button class="btn95" id="again" type="button">↻ Spin again</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TASKBAR ===== -->
+<div class="taskbar">
+  <span class="start">🟦 Start</span>
+  <span class="taskbtn">🎡 Decision Wheel</span>
+  <span class="taskclock" id="clock">--:--</span>
+</div>
+
+<script>
+/* ===== state ===== */
+var DEFAULTS=['Pizza','Sushi','Burgers','Tacos','Salad (if we must)'];
+var opts=DEFAULTS.slice();
+var rot=0,spinning=false;
+
+var cv=document.getElementById('wheel'),ctx=cv.getContext('2d');
+var W=cv.width,CX=W/2,CY=W/2,R=W/2-26;
+var PAL=['#000080','#008080','#800080','#c04040','#006000','#808000','#004080','#603000'];
+
+/* encode/decode options in URL hash */
+function b64e(s){return btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+function b64d(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return decodeURIComponent(escape(atob(s)));}
+(function initFromHash(){
+  var h=location.hash.replace(/^#/,'');
+  if(h){try{var arr=JSON.parse(b64d(h));if(Array.isArray(arr)&&arr.length>1)opts=arr;}catch(e){}}
+})();
+
+function drawWheel(){
+  var n=opts.length,A=Math.PI*2/n;
+  ctx.clearRect(0,0,W,W);
+  for(var i=0;i<n;i++){
+    var a0=rot+i*A,a1=a0+A;
+    ctx.beginPath();ctx.moveTo(CX,CY);ctx.arc(CX,CY,R,a0,a1);ctx.closePath();
+    ctx.fillStyle=PAL[i%PAL.length];ctx.fill();
+    ctx.strokeStyle='#000';ctx.lineWidth=4;ctx.stroke();
+
+    /* label */
+    ctx.save();ctx.translate(CX,CY);ctx.rotate(a0+A/2);
+    ctx.fillStyle='#fff';ctx.font='700 30px Tahoma,Geneva,sans-serif';
+    ctx.textAlign='right';ctx.textBaseline='middle';
+    var t=String(opts[i]);if(t.length>18)t=t.slice(0,17)+'…';
+    ctx.fillText(t,R-34,0);
+    ctx.restore();
+  }
+  /* hub */
+  ctx.beginPath();ctx.arc(CX,CY,58,0,Math.PI*2);
+  ctx.fillStyle='#c0c0c0';ctx.fill();
+  ctx.strokeStyle='#000';ctx.lineWidth=5;ctx.stroke();
+  ctx.fillStyle='#000080';ctx.font='900 30px Tahoma,sans-serif';
+  ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillText('SPIN',CX,CY+2);
+}
+drawWheel();
+
+/* ===== spin ===== */
+function spin(){
+  if(spinning)return;
+  if(opts.length<2){alert('Add at least 2 options first.');return;}
+  spinning=true;
+  document.getElementById('status').textContent='spinning…';
+  var n=opts.length,A=Math.PI*2/n;
+  var winner=Math.floor(Math.random()*n);
+  var start=rot;
+  var targetBase=-(winner+A/2);
+  /* normalize into [0,2π) then add 6 full turns */
+  var norm=((targetBase-start)%(Math.PI*2)+Math.PI*2)%(Math.PI*2);
+  var delta=Math.PI*2*6+norm;
+  var dur=4600,t0=performance.now();
+  function frame(now){
+    var p=Math.min((now-t0)/dur,1);
+    var e=1-Math.pow(1-p,4); /* ease-out quart */
+    rot=start+delta*e;
+    drawWheel();
+    if(p<1)requestAnimationFrame(frame);
+    else{
+      spinning=false;
+      document.getElementById('answer').textContent=opts[winner];
+      document.getElementById('overlay').classList.remove('hidden');
+      document.getElementById('status').textContent='result: '+opts[winner];
+    }
+  }
+  requestAnimationFrame(frame);
+}
+document.getElementById('spin').onclick=spin;
+cv.onclick=spin;
+
+/* ===== controls ===== */
+function applyOpts(){
+  var v=document.getElementById('opts').value
+    .split('\n').map(function(s){return s.trim();})
+    .filter(function(s){return s;});
+  if(v.length<2){alert('Need at least 2 options (one per line).');return;}
+  if(v.length>30)v=v.slice(0,30);
+  opts=v;drawWheel();
+  document.getElementById('sharemsg').textContent='✔ '+opts.length+' options loaded — hit SPIN!';
+  setTimeout(function(){document.getElementById('sharemsg').textContent='';},2500);
+}
+document.getElementById('add').onclick=applyOpts;
+
+document.getElementById('share').onclick=function(){
+  var h='#'+b64e(JSON.stringify(opts));
+  history.replaceState(null,'',h);
+  var url=location.href;
+  var msg=document.getElementById('sharemsg');
+  if(navigator.share){
+    navigator.share({title:'Decision Wheel 🎡',text:'Spin it — no more arguing about what to eat.',url:url}).catch(function(){});
+  }else{
+    navigator.clipboard.writeText(url).then(function(){
+      msg.textContent='🔗 Link copied — send it to the group!';
+      setTimeout(function(){msg.textContent='';},3500);
+    });
+  }
+};
+
+/* dialog buttons */
+function closeDlg(){document.getElementById('overlay').classList.add('hidden');}
+document.getElementById('ok').onclick=closeDlg;
+document.getElementById('x').onclick=closeDlg;
+document.getElementById('again').onclick=function(){closeDlg();spin();};
+
+/* fill textarea from state (hash or defaults) */
+document.getElementById('opts').value=opts.join('\n');
+
+/* taskbar clock */
+function clk(){
+  var d=new Date(),h=d.getHours(),m=d.getMinutes();
+  document.getElementById('clock').textContent=(h<10?'0':'')+h+':'+(m<10?'0':'')+m;
+}
+clk();setInterval(clk,20000);
+</script>
+</body>
+</html>
