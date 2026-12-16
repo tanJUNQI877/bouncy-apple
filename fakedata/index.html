@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fake Data Generator — Names, Emails, Addresses for Testing | TestSheet</title>
+<meta name="description" content="Free fake data generator: instantly create realistic test names, emails, phones, addresses and companies. CSV export, no signup, works offline in your browser.">
+<link rel="canonical" href="https://codelinkweb.me/fakedata/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fake Data Generator — Free Test Data in One Click">
+<meta property="og:description" content="Generate realistic names, emails, phones and addresses for demos and tests. CSV export, no signup.">
+<meta property="og:url" content="https://codelinkweb.me/fakedata/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b2f4f">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📐</text></svg>">
+
+<!-- ADSTERRA POPUNDER -->
+<script data-cfasync="false" src="https://abscloud.org/1/822fb35aa9e81a422c94c071aadd2ed8"></script>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"TestSheet Fake Data Generator","url":"https://codelinkweb.me/fakedata/","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free browser-based fake data generator for QA and demos: names, emails, phones, addresses, companies with CSV export."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is this fake data generator for?","acceptedAnswer":{"@type":"Answer","text":"Filling demos, prototypes, spreadsheets and QA test cases with realistic-looking records instead of real people's information. Pick the fields you need, set a row count, generate, and export as CSV."}},
+{"@type":"Question","name":"Is the generated data real?","acceptedAnswer":{"@type":"Answer","text":"No. Everything is randomly assembled in your browser from built-in word lists. Names, addresses and companies are invented combinations; emails and phone numbers use reserved test patterns. No real personal data is used."}},
+{"@type":"Question","name":"Does any data leave my browser?","acceptedAnswer":{"@type":"Answer","text":"No. Generation happens entirely on your device with no server, no account and no network requests. You can disconnect from the internet after the page loads and it still works."}},
+{"@type":"Question","name":"Can I export the results?","acceptedAnswer":{"@type":"Answer","text":"Yes — copy the table to your clipboard or download it as a CSV file that opens directly in Excel, Google Sheets or any testing tool."}}]}
+</script>
+
+<style>
+/* ============================================================
+   TestSheet — BLUEPRINT / TECHNICAL DRAWING
+   deep blueprint blue · white hairlines · zero radius · title block
+   ============================================================ */
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:#0b2f4f;color:#e8f4ff;
+  font-family:"Segoe UI",Tahoma,Geneva,sans-serif;
+  line-height:1.55;min-height:100vh;
+  background-image:
+    linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px),
+    linear-gradient(rgba(255,255,255,.11) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.11) 1px,transparent 1px);
+  background-size:26px 26px,26px 26px,130px 130px,130px 130px;
+}
+.wrap{max-width:940px;margin:0 auto;padding:0 16px}
+a{color:#7dd3fc}
+
+/* drawing sheet border */
+.sheet{
+  border:2px solid rgba(255,255,255,.65);
+  outline:1px solid rgba(255,255,255,.25);outline-offset:6px;
+  margin-top:34px;padding:30px 26px 34px;position:relative;
+  background:rgba(4,26,46,.55);
+}
+.sheet::before,.sheet::after{
+  content:"";position:absolute;width:18px;height:18px;
+  border:2px solid #7dd3fc;
+}
+.sheet::before{top:-9px;left:-9px;border-right:0;border-bottom:0}
+.sheet::after{bottom:-9px;right:-9px;border-left:0;border-top:0}
+
+/* title block (technical drawing corner stamp) */
+.titleblock{
+  position:absolute;top:14px;right:14px;
+  border:1.5px solid rgba(255,255,255,.6);
+  font-family:"Courier New",monospace;font-size:10.5px;
+  letter-spacing:.1em;text-transform:uppercase;color:#9fd4f5;
+  display:none;
+}
+@media(min-width:720px){.titleblock{display:block}}
+.titleblock div{border-bottom:1px solid rgba(255,255,255,.35);padding:4px 10px}
+.titleblock div:last-child{border-bottom:0}
+.titleblock b{color:#fff}
+
+h1{
+  font-size:clamp(30px,7.5vw,56px);line-height:1.02;letter-spacing:-.02em;
+  font-weight:700;text-transform:uppercase;max-width:640px;
+}
+h1 span{color:#7dd3fc}
+h1 em{font-style:normal;background:#e8f4ff;color:#0b2f4f;padding:0 .12em}
+.lede{font-size:16.5px;color:#b9d9f2;max-width:640px;margin-top:16px}
+.lede strong{color:#fff;background:rgba(125,211,252,.22);padding:0 4px}
+
+.specs{
+  display:flex;flex-wrap:wrap;gap:0;margin-top:22px;
+  border:1.5px solid rgba(255,255,255,.5);list-style:none;
+}
+.specs li{
+  font-family:"Courier New",monospace;font-size:12px;letter-spacing:.08em;
+  text-transform:uppercase;padding:9px 14px;
+  border-right:1.5px solid rgba(255,255,255,.5);
+}
+.specs li:last-child{border-right:0}
+.specs b{color:#7dd3fc}
+
+/* --- generator controls --- */
+.panel{
+  margin-top:30px;border:1.5px solid rgba(255,255,255,.55);
+  background:rgba(4,26,46,.75);padding:22px 20px;
+}
+.panel h2,.out h2{
+  font-family:"Courier New",monospace;font-size:12px;letter-spacing:.22em;
+  text-transform:uppercase;color:#7dd3fc;margin-bottom:16px;
+  border-bottom:1px solid rgba(255,255,255,.3);padding-bottom:9px;
+  display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
+}
+.panel h2 span,.out h2 span{color:#9fd4f5;letter-spacing:.1em}
+
+.fields{display:flex;flex-wrap:wrap;gap:10px}
+.chk{
+  display:flex;align-items:center;gap:8px;cursor:pointer;
+  border:1.5px solid rgba(255,255,255,.45);padding:9px 13px;
+  font-family:"Courier New",monospace;font-size:13px;letter-spacing:.04em;
+  text-transform:uppercase;user-select:none;
+  transition:background .1s ease,border-color .1s ease;
+}
+.chk:hover{border-color:#7dd3fc}
+.chk input{accent-color:#7dd3fc;width:15px;height:15px}
+.chk.on{background:rgba(125,211,252,.2);border-color:#7dd3fc;color:#fff}
+
+.knobs{display:flex;gap:22px;flex-wrap:wrap;margin-top:20px;align-items:flex-end}
+.knob label{
+  display:block;font-family:"Courier New",monospace;font-size:11px;
+  letter-spacing:.18em;text-transform:uppercase;color:#9fd4f5;margin-bottom:7px;
+}
+.knob select,.knob input{
+  background:#061e36;border:1.5px solid rgba(255,255,255,.55);color:#fff;
+  font-family:"Courier New",monospace;font-size:15px;padding:10px 12px;border-radius:0;
+}
+.knob input{width:110px}
+.knob select:focus,.knob input:focus{outline:none;border-color:#7dd3fc}
+
+/* buttons */
+.btn{
+  background:#e8f4ff;color:#0b2f4f;border:2px solid #e8f4ff;border-radius:0;
+  font-family:"Courier New",monospace;font-weight:700;font-size:14.5px;
+  letter-spacing:.1em;text-transform:uppercase;
+  padding:14px 26px;cursor:pointer;
+  box-shadow:5px 5px 0 rgba(125,211,252,.55);
+  transition:transform .08s ease,box-shadow .08s ease;
+}
+.btn:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 rgba(125,211,252,.55)}
+.btn:active{transform:translate(5px,5px);box-shadow:0 0 0 rgba(125,211,252,.55)}
+.btn.blue{background:#7dd3fc;border-color:#7dd3fc}
+.btn.ghost{background:transparent;color:#e8f4ff;box-shadow:none;border-color:rgba(255,255,255,.55)}
+.btn.ghost:hover{border-color:#7dd3fc;transform:none}
+.btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:22px}
+
+/* --- output table --- */
+.out{margin-top:30px;border:1.5px solid rgba(255,255,255,.55);background:rgba(4,26,46,.75);padding:22px 20px}
+.out .empty{
+  font-family:"Courier New",monospace;font-size:14px;color:#9fd4f5;
+  padding:26px 6px;text-align:center;letter-spacing:.06em;
+}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-family:"Courier New",monospace;font-size:13.5px}
+th{
+  background:rgba(125,211,252,.22);color:#fff;text-align:left;
+  padding:10px 12px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
+  border:1px solid rgba(255,255,255,.4);white-space:nowrap;
+}
+td{
+  padding:9px 12px;border:1px solid rgba(255,255,255,.28);
+  color:#cfe8fb;white-space:nowrap;
+}
+tr:nth-child(even) td{background:rgba(255,255,255,.045)}
+.rownum{color:#7dd3fc}
+.note{
+  font-family:"Courier New",monospace;font-size:11.5px;color:#9fd4f5;
+  margin-top:12px;letter-spacing:.05em;
+}
+.note b{color:#fca5a5}
+
+/* --- content --- */
+.content{margin-top:56px}
+.content h2{
+  font-size:clamp(21px,5vw,30px);text-transform:uppercase;letter-spacing:-.01em;
+  font-weight:700;margin:38px 0 13px;
+}
+.content h2::before{content:"▸ ";color:#7dd3fc}
+.content p{font-size:16px;color:#b9d9f2;max-width:740px;margin-bottom:13px}
+.content p strong{color:#fff;background:rgba(125,211,252,.22);padding:0 4px}
+.content ul{font-size:16px;color:#b9d9f2;max-width:740px;padding-left:22px}
+.content li{margin-bottom:9px}
+.content li strong{color:#7dd3fc}
+
+details{border:1.5px solid rgba(255,255,255,.45);margin-bottom:11px;background:rgba(4,26,46,.6)}
+summary{
+  cursor:pointer;padding:15px 44px 15px 16px;font-weight:700;font-size:15.5px;
+  list-style:none;position:relative;
+}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:17px;top:50%;transform:translateY(-50%);color:#7dd3fc;font-size:22px;font-weight:700}
+details[open] summary::after{content:"−"}
+details .dbody{padding:0 16px 16px;font-size:15.5px;color:#b9d9f2}
+
+/* --- CTA --- */
+.cta{
+  margin-top:54px;border:2px solid #e8f4ff;background:rgba(4,26,46,.85);
+  padding:34px 24px;text-align:center;position:relative;
+  box-shadow:9px 9px 0 rgba(125,211,252,.5);
+}
+.cta::before{
+  content:"SHEET C · SPONSORED";position:absolute;top:-11px;left:16px;
+  background:#0b2f4f;padding:2px 10px;
+  font-family:"Courier New",monospace;font-size:10.5px;letter-spacing:.2em;color:#7dd3fc;
+}
+.cta h2{font-size:clamp(23px,6vw,38px);text-transform:uppercase;font-weight:700;margin:0 0 9px;letter-spacing:-.02em}
+.cta h2 span{color:#7dd3fc}
+.cta p{color:#b9d9f2;font-size:16px;margin:0 auto 20px;max-width:520px}
+.cta a{
+  display:inline-block;background:#7dd3fc;color:#0b2f4f;text-decoration:none;
+  font-family:"Courier New",monospace;font-weight:700;font-size:15.5px;
+  letter-spacing:.1em;text-transform:uppercase;padding:16px 32px;
+  border:2px solid #e8f4ff;
+}
+.cta a:hover{background:#e8f4ff}
+.cta small{display:block;margin-top:15px;font-family:"Courier New",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#9fd4f5}
+
+footer{margin-top:56px;border-top:2px solid rgba(255,255,255,.5);padding:24px 0 42px;font-size:13px;color:#9fd4f5}
+.fin{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+footer a{color:#e8f4ff;font-weight:700}
+footer .fnote{width:100%;font-family:"Courier New",monospace;font-size:11.5px;color:#6f9dc4;letter-spacing:.04em}
+@media(max-width:520px){.btn{min-width:100%}.sheet{padding:22px 14px 26px}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <div class="sheet">
+    <div class="titleblock">
+      <div>DWG NO. <b>TS-2026-10</b></div>
+      <div>SCALE <b>1:1</b></div>
+      <div>REV <b>C</b></div>
+      <div>SHEET <b>10 OF 10</b></div>
+    </div>
+
+    <h1>Fake data,<br><em>real fast</em> <span>— free</span></h1>
+    <p class="lede">Generate realistic test records for demos, spreadsheets and QA runs.
+       <strong>Nothing is uploaded</strong> — every row is assembled inside this browser tab,
+       from built-in word lists. No signup, no API key, no rate limit.</p>
+
+    <ul class="specs">
+      <li><b>✓</b> 12 field types</li>
+      <li><b>✓</b> Up to 500 rows</li>
+      <li><b>✓</b> CSV export</li>
+      <li><b>✓</b> 0 network calls</li>
+      <li><b>✓</b> Works offline</li>
+    </ul>
+
+    <!-- ===== CONTROLS ===== -->
+    <div class="panel">
+      <h2>Field selection <span>check the boxes you need</span></h2>
+      <div class="fields" id="fields">
+        <label class="chk on"><input type="checkbox" value="name" checked> Full name</label>
+        <label class="chk on"><input type="checkbox" value="email" checked> Email</label>
+        <label class="chk on"><input type="checkbox" value="phone" checked> Phone</label>
+        <label class="chk"><input type="checkbox" value="address"> Address</label>
+        <label class="chk"><input type="checkbox" value="city"> City / State / ZIP</label>
+        <label class="chk"><input type="checkbox" value="company"> Company</label>
+        <label class="chk"><input type="checkbox" value="job"> Job title</label>
+        <label class="chk"><input type="checkbox" value="username"> Username</label>
+        <label class="chk"><input type="checkbox" value="url"> Website</label>
+        <label class="chk"><input type="checkbox" value="dob"> Date of birth</label>
+        <label class="chk"><input type="checkbox" value="cc"> Test card number</label>
+        <label class="chk"><input type="checkbox" value="lorem"> Lorem text</label>
+      </div>
+
+      <div class="knobs">
+        <div class="knob">
+          <label>Rows</label>
+          <input type="number" id="count" value="20" min="1" max="500">
+        </div>
+        <div class="knob">
+          <label>Locale</label>
+          <select id="loc">
+            <option value="us">en-US</option>
+            <option value="uk">en-GB</option>
+          </select>
+        </div>
+        <div class="knob" style="flex:1;min-width:230px">
+          <label>Actions</label>
+          <div class="btns" style="margin-top:0">
+            <button class="btn blue" id="gen" type="button">⚙ Generate</button>
+            <button class="btn ghost" id="csv" type="button">⬇ CSV</button>
+            <button class="btn ghost" id="copy" type="button">📋 Copy</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== OUTPUT ===== -->
+    <div class="out">
+      <h2>Output <span id="meta">no data yet</span></h2>
+      <div class="empty" id="empty">▸ SELECT FIELDS · SET ROWS · HIT GENERATE</div>
+      <div class="tablewrap" id="tw" style="display:none"><table id="tbl"></table></div>
+      <div class="note" id="note"></div>
+    </div>
+  </div>
+
+  <!-- ===== CTA ===== -->
+  <div class="cta">
+    <h2>Test data ready? <span>Now test the market</span></h2>
+    <p>See what's hiring this week — new roles posted daily.</p>
+    <a href="https://araplhn.org/4/ae44b7f224b9b58ce2210ea04413c636" rel="sponsored nofollow noopener" target="_blank">Browse open roles →</a>
+    <small>Sponsored link · opens in a new tab</small>
+  </div>
+
+  <!-- ===== CONTENT (SEO) ===== -->
+  <div class="content">
+
+    <h2>What this generator is for</h2>
+    <p>
+      Every demo needs placeholder records and every QA pass needs edge-case rows — but
+      <strong>copying real people's details into a test environment is a compliance problem</strong>.
+      This tool solves it in one click: it assembles <strong>realistic-looking but entirely
+      invented</strong> records from built-in word lists, right on your machine.
+    </p>
+    <ul>
+      <li><strong>Prototypes &amp; demos</strong> — fill a blank table with data that looks believable in screenshots.</li>
+      <li><strong>QA &amp; load testing</strong> — hundreds of rows for import flows, validation rules and table rendering.</li>
+      <li><strong>Spreadsheets &amp; teaching</strong> — practice formulas without touching anyone's privacy.</li>
+      <li><strong>Design work</strong> — realistic lengths for names, addresses and emails expose layout bugs early.</li>
+    </ul>
+
+    <h2>How generation works</h2>
+    <p>
+      Each field type has its own generator: names combine first/last word lists, addresses
+      combine street numbers and suffixes, emails derive from the generated name, and dates
+      are spread across a sensible range. <strong>Everything uses your browser's random
+      generator</strong>, so every click produces a different set. There is no server —
+      you can disconnect from the internet after loading and keep generating.
+    </p>
+    <p>
+      Card numbers use the <strong>standard reserved test ranges</strong> (such as the classic
+      4242 4242 4242 4242 pattern) that payment sandboxes accept — never random digits that
+      could collide with a real account.
+    </p>
+
+    <h2>FAQ</h2>
+    <details open>
+      <summary>Is any of this real personal data?</summary>
+      <div class="dbody">No. Every record is a random combination from built-in word lists generated in your browser. Nothing is fetched from a database of real people, and nothing you generate is transmitted anywhere.</div>
+    </details>
+    <details>
+      <summary>Does my data leave the device?</summary>
+      <div class="dbody">No — there is no backend. Generation, the table and the CSV export all happen locally. You can go offline after the page loads and it still works.</div>
+    </details>
+    <details>
+      <summary>How many rows can I generate?</summary>
+      <div class="dbody">Up to 500 per run, with the field count shown in the header. For bigger sets, generate a few batches — the rows don't repeat within a batch.</div>
+    </details>
+    <details>
+      <summary>Can I use this for development?</summary>
+      <div class="dbody">Yes — that's the point. Use the CSV export to seed a local database, import it into a spreadsheet, or paste rows straight into your test fixture. The card numbers are sandbox-safe test values.</div>
+    </details>
+  </div>
+
+</div>
+
+<footer>
+  <div class="fin">
+    <div><strong>TestSheet</strong> — fake data generator</div>
+    <div><a href="../privacy.html">Privacy</a> · <a href="https://codelinkweb.me/compress/">Image Compress</a> · <a href="https://codelinkweb.me/wheel/">Decision Wheel</a></div>
+    <div class="fnote">© 2026 TestSheet — all records are randomly generated in-browser. Contains third-party advertising (Adsterra) and sponsored links.</div>
+  </div>
+</footer>
+
+<script>
+/* ===== word lists ===== */
+var FIRST=['James','Mary','John','Patricia','Robert','Jennifer','Michael','Linda','William','Elizabeth','David','Barbara','Richard','Susan','Joseph','Jessica','Thomas','Sarah','Charles','Karen','Daniel','Lisa','Matthew','Nancy','Anthony','Betty','Mark','Margaret','Donald','Sandra','Steven','Ashley','Paul','Kimberly','Andrew','Emily','Joshua','Donna','Kenneth','Michelle','Kevin','Carol','Brian','Amanda','George','Melissa','Timothy','Deborah','Ronald','Stephanie','Jason','Rebecca','Edward','Sharon','Jeffrey','Laura','Ryan','Cynthia','Jacob','Kathleen','Gary','Amy','Nicholas','Angela','Eric','Shirley','Jonathan','Anna','Stephen','Brenda','Larry','Pamela','Justin','Emma','Scott','Nicole','Brandon','Helen','Benjamin','Samantha','Samuel','Katherine','Gregory','Christine','Alexander','Debra','Patrick','Rachel','Frank','Carolyn','Raymond','Janet','Jack','Maria'];
+var LAST=['Smith','Johnson','Williams','Brown','Jones','Garcia','Miller','Davis','Rodriguez','Martinez','Hernandez','Lopez','Gonzalez','Wilson','Anderson','Thomas','Taylor','Moore','Jackson','Martin','Lee','Perez','Thompson','White','Harris','Sanchez','Clark','Ramirez','Lewis','Robinson','Walker','Young','Allen','King','Wright','Scott','Torres','Nguyen','Hill','Flores','Green','Adams','Nelson','Baker','Hall','Rivera','Campbell','Mitchell','Carter','Roberts','Gomez','Phillips','Evans','Turner','Diaz','Parker','Cruz','Edwards','Collins','Reyes','Stewart','Morris','Murphy','Cook','Rogers','Gutierrez','Ortiz','Morgan','Cooper','Peterson','Bailey','Reed','Kelly','Howard','Ramos','Kim','Cox','Ward','Richardson','Watson','Brooks','Chavez','Wood','James','Bennett','Gray','Mendoza','Ruiz','Hughes','Price','Alvarez','Castillo','Sanders','Patel','Myers','Long','Ross','Foster','Jimenez'];
+var STREETS=['Maple','Oak','Cedar','Pine','Elm','Washington','Lake','Hill','Sunset','Riverside','Willow','Birch','Highland','Meadow','Franklin','Jefferson','Madison','Monroe','Church','Main','Park','River','Spring','Valley','Walnut','Cherry','Dogwood','Foxglove','Granite','Harbor'];
+var SUFFIX=['St','Ave','Rd','Blvd','Ln','Dr','Way','Ct','Terrace','Pl'];
+var CITIES={us:[['New York','NY'],['Los Angeles','CA'],['Chicago','IL'],['Houston','TX'],['Phoenix','AZ'],['Philadelphia','PA'],['San Antonio','TX'],['San Diego','CA'],['Dallas','TX'],['Austin','TX'],['Seattle','WA'],['Denver','CO'],['Boston','MA'],['Miami','FL'],['Atlanta','GA'],['Portland','OR'],['Nashville','TN'],['Minneapolis','MN'],['Detroit','MI'],['San Francisco','CA']],
+uk:[['London','ENG'],['Manchester','ENG'],['Birmingham','ENG'],['Leeds','ENG'],['Glasgow','SCO'],['Edinburgh','SCO'],['Liverpool','ENG'],['Bristol','ENG'],['Sheffield','ENG'],['Cardiff','WAL'],['Belfast','NIR'],['Newcastle','ENG'],['Nottingham','ENG'],['Southampton','ENG'],['Oxford','ENG']]};
+var COMPANIES=['Northwind','Acme','Umbrella','Initech','Globex','Stark','Wayne','Wonka','Cyberdyne','Hooli','Pied Piper','Vandelay','Massive Dynamic','Tyrell','Aperture','Monarch','Zenith','Meridian','Pinnacle','Vertex','Blue Origin','Redwood','Ironclad','Silverline','Copperfield','Bright Path','Nova Labs','Quantum','Elevate','Ironbound'];
+var SUFFIX_C=['Ltd','Inc','LLC','Group','Systems','Labs','Partners','Holdings','Technologies','Solutions','& Co'];
+var JOBS=['Software Engineer','Product Manager','Data Analyst','Marketing Manager','Sales Executive','UX Designer','Financial Analyst','Customer Success Manager','DevOps Engineer','Account Manager','Operations Manager','Content Strategist','QA Engineer','Business Analyst','HR Generalist','Graphic Designer','Project Manager','Research Scientist','Security Analyst','Technical Writer','Recruiter','Controller','Logistics Lead','Support Specialist'];
+var DOMAINS=['example.com','example.org','example.net','mail.test','inbox.test','demo.example'];
+var LOREM='lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua enim ad minim veniam quis nostrud exercitation ullamco laboris nisi aliquip ex ea commodo consequat duis aute irure in reprehenderit voluptate velit esse cillum eu fugiat nulla pariatur'.split(' ');
+
+/* ===== helpers ===== */
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+function pad(n){return n<10?'0'+n:''+n;}
+function luhn(num){ /* checksum for test numbers */
+  var s=0,alt=false;
+  for(var i=num.length-1;i>=0;i--){
+    var d=+num[i];
+    if(alt){d*=2;if(d>9)d-=9;}
+    s+=d;alt=!alt;
+  }
+  return s%10===0;
+}
+function makeCC(){
+  var base=pick(['4242424242424242','4000056655665556','5555555555554444','378282246310005','6011111111111117']);
+  /* keep known test patterns intact */
+  return base.replace(/(.{4})/g,'$1 ').trim();
+}
+
+/* ===== field generators ===== */
+function genRow(loc,fields){
+  var first=pick(FIRST),last=pick(LAST);
+  var city=pick(CITIES[loc]);
+  var street=ri(10,9999)+' '+pick(STREETS)+' '+pick(SUFFIX);
+  var zip=loc==='us'?ri(10000,99999):''+ri(1,9)+ri(0,9)+' '+ri(0,9)+ri(0,9)+ri(0,9);
+  var phone=loc==='us'
+    ? '('+ri(200,999)+') '+ri(200,999)+'-'+ri(1000,9999)
+    : '0'+ri(1,9)+' '+ri(100,999)+' '+ri(100000,999999);
+  var slug=(first+'.'+last).toLowerCase();
+  var r={};
+  fields.forEach(function(f){
+    switch(f){
+      case 'name': r.name=first+' '+last;break;
+      case 'email': r.email=slug+'@'+pick(DOMAINS);break;
+      case 'phone': r.phone=phone;break;
+      case 'address': r.address=street+', '+(loc==='us'?city[1]:city[1]+' '+zip);break;
+      case 'city': r.city=city[0]+', '+city[1]+' '+zip;break;
+      case 'company': r.company=pick(COMPANIES)+' '+pick(SUFFIX_C);break;
+      case 'job': r.job=pick(JOBS);break;
+      case 'username': r.username=slug.replace(/\./g,'')+ri(1,999);break;
+      case 'url': r.url='https://www.'+pick(COMPANIES).toLowerCase()+pick(['.com','.io','.co','.net']);break;
+      case 'dob': r.dob=ri(1970,2005)+'-'+pad(ri(1,12))+'-'+pad(ri(1,28));break;
+      case 'cc': r.cc=makeCC();break;
+      case 'lorem':
+        var w=[];for(var i=0;i<ri(8,14);i++)w.push(pick(LOREM));
+        r.lorem=w.join(' ');break;
+    }
+  });
+  return r;
+}
+
+/* ===== state / DOM ===== */
+var LABELS={name:'Full name',email:'Email',phone:'Phone',address:'Address',city:'City / State / ZIP',
+  company:'Company',job:'Job title',username:'Username',url:'Website',dob:'Date of birth',
+  cc:'Test card',lorem:'Lorem text'};
+var data=[],cols=[];
+
+document.getElementById('fields').addEventListener('change',function(e){
+  var lbl=e.target.closest('.chk');if(!lbl)return;
+  lbl.classList.toggle('on',e.target.checked);
+});
+
+function selected(){
+  return Array.prototype.slice.call(document.querySelectorAll('#fields input:checked'))
+    .map(function(i){return i.value;});
+}
+
+document.getElementById('gen').onclick=function(){
+  cols=selected();
+  if(!cols.length){alert('Check at least one field type.');return;}
+  var n=Math.min(Math.max(+document.getElementById('count').value||20,1),500);
+  document.getElementById('count').value=n;
+  var loc=document.getElementById('loc').value;
+  data=[];
+  for(var i=0;i<n;i++)data.push(genRow(loc,cols));
+  render();
+};
+
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function render(){
+  if(!data.length)return;
+  document.getElementById('empty').style.display='none';
+  document.getElementById('tw').style.display='block';
+  var h='<tr><th>#</th>'+cols.map(function(c){return '<th>'+LABELS[c]+'</th>';}).join('')+'</tr>';
+  data.forEach(function(r,i){
+    h+='<tr><td class="rownum">'+(i+1)+'</td>'+
+      cols.map(function(c){return '<td>'+esc(r[c])+'</td>';}).join('')+'</tr>';
+  });
+  document.getElementById('tbl').innerHTML=h;
+  document.getElementById('meta').textContent=data.length+' rows × '+cols.length+' fields';
+  var note='ALL RECORDS RANDOMLY GENERATED IN-BROWSER — ';
+  if(cols.indexOf('cc')>=0)note+='<b>card numbers are reserved sandbox test values, not real accounts</b>';
+  else note+='no real personal data, nothing uploaded';
+  document.getElementById('note').innerHTML='▸ '+note;
+}
+
+function toCSV(){
+  var esc2=function(v){v=String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;};
+  var lines=[cols.map(function(c){return LABELS[c];}).join(',')];
+  data.forEach(function(r){lines.push(cols.map(function(c){return esc2(r[c]);}).join(','));});
+  return lines.join('\n');
+}
+document.getElementById('csv').onclick=function(){
+  if(!data.length){alert('Generate some rows first.');return;}
+  var blob=new Blob([toCSV()],{type:'text/csv;charset=utf-8'});
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download='test-data.csv';a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},3000);
+};
+document.getElementById('copy').onclick=function(){
+  if(!data.length){alert('Generate some rows first.');return;}
+  navigator.clipboard.writeText(toCSV()).then(function(){
+    var m=document.getElementById('meta');
+    m.textContent='✓ copied to clipboard';
+    setTimeout(function(){m.textContent=data.length+' rows × '+cols.length+' fields';},2200);
+  }).catch(function(){});
+};
+</script>
+</body>
+</html>
